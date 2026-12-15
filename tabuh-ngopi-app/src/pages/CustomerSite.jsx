@@ -166,7 +166,7 @@ export default function CustomerSite({ onOwner }) {
     <div className="customer-site tn-site">
       <header className="tn-nav">
         <a href="#home" className="tn-nav__brand">
-          <img src="/assets/Name-darkbrown.png" alt="Tabuh Ngopi" />
+          <img src="/assets/Name-cream.png" alt="Tabuh Ngopi" />
         </a>
 
         <nav>
@@ -225,13 +225,13 @@ export default function CustomerSite({ onOwner }) {
               </a>
             </div>
           </div>
-
-          <div className="tn-hero__bottom">
-            <span>FRESHLY BREWED</span>
-            <span>MADE WITH LOVE</span>
-            <span>ENJOY YOUR MOMENT</span>
-          </div>
         </section>
+
+        <div className="tn-popular-ribbon">
+          <span>FRESHLY BREWED</span>
+          <span>MADE WITH LOVE</span>
+          <span>ENJOY YOUR MOMENT</span>
+        </div>
 
         <section id="popular" className="tn-popular">
           <div className="tn-section-heading">
@@ -258,7 +258,7 @@ export default function CustomerSite({ onOwner }) {
         </section>
 
         
-
+{/*
         <div className="tn-section-divider" aria-hidden="true">
           <span>✦</span>
           <i />
@@ -290,6 +290,7 @@ export default function CustomerSite({ onOwner }) {
           <i />
           <span>✦</span>
         </div>
+        */}
 
         <section id="menu" className="tn-menu">
           <div className="tn-section-heading tn-section-heading--menu">
@@ -342,7 +343,7 @@ export default function CustomerSite({ onOwner }) {
             </a>
           </div>
           <div className="tn-about__decoration">
-            <img src="/assets/logo-darkbrown.png" alt="Tabuh Ngopi" />
+            <img src="/assets/logo-greenlight.png" alt="Tabuh Ngopi" />
             <span>Jeda sejenak, pulihkan suasana.</span>
           </div>
         </section>
