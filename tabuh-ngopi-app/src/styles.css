@@ -2790,82 +2790,98 @@ p,span,a,button,input,textarea,select,label {
   .tn-benefits article:nth-child(odd) { border-left: 0; }
 }
 
-/* ABOUT DECORATION FINAL FIX — centered circle and readable logo */
-.tn-about__decoration {
+/* ABOUT DECORATION — final panel and centered circular frame */
+.tn-about .tn-about__decoration {
   position: relative !important;
   isolation: isolate !important;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  background:
-    radial-gradient(ellipse at 50% 18%, rgba(255, 255, 255, .34), transparent 48%),
-    linear-gradient(145deg, #e4ebd8 0%, #d0ddbf 52%, #b9cba4 100%) !important;
-}
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 16px !important;
 
-/* Reset every old positioning value so the circle is centered in this panel. */
-.tn-about__decoration::before {
-  content: "";
-  position: absolute;
-  inset: 22px !important;
-  top: 22px !important;
-  right: 22px !important;
-  bottom: 22px !important;
-  left: 22px !important;
+  /* Keep the right-hand rectangular panel; change its actual color. */
+  align-self: stretch !important;
+  justify-self: stretch !important;
   width: auto !important;
   height: auto !important;
-  transform: none !important;
-  z-index: 0 !important;
-  border: 1.5px solid rgba(39, 72, 46, .42) !important;
-  border-radius: 50% !important;
-  box-shadow:
-    0 0 0 9px rgba(39, 72, 46, .045),
-    inset 0 0 24px rgba(255, 255, 255, .12);
-  pointer-events: none;
+  min-height: 360px !important;
+  padding: 30px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(145deg, #e5ecd9 0%, #cbd9b8 58%, #b8c99f 100%) !important;
+  box-shadow: inset 1px 0 0 rgba(48, 75, 48, .08) !important;
+  overflow: hidden !important;
 }
 
-.tn-about__decoration img {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 280px !important;
-  max-width: 82% !important;
+/* One circular border around BOTH the logo and the tagline. */
+.tn-about .tn-about__decoration::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: min(310px, calc(100% - 44px)) !important;
   height: auto !important;
-  max-height: none !important;
-  transform: none !important;
-  object-fit: contain;
-  filter: drop-shadow(0 5px 9px rgba(32, 45, 28, .18));
+  aspect-ratio: 1 / 1 !important;
+  inset: auto !important;
+  transform: translate(-50%, -50%) !important;
+  border: 1.5px solid rgba(42, 75, 48, .48) !important;
+  border-radius: 50% !important;
+  box-shadow: inset 0 0 0 8px rgba(255, 255, 255, .10) !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
 }
 
-.tn-about__decoration span {
-  position: relative;
-  z-index: 1;
-  max-width: 280px;
+.tn-about .tn-about__decoration img {
+  position: relative !important;
+  z-index: 1 !important;
+  display: block !important;
+  width: 270px !important;
+  max-width: 86% !important;
+  height: auto !important;
+  max-height: 145px !important;
+  transform: none !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 5px 9px rgba(45, 35, 23, .18)) !important;
+}
+
+.tn-about .tn-about__decoration span {
+  position: relative !important;
+  z-index: 1 !important;
+  display: block !important;
+  max-width: 245px !important;
   color: #294832 !important;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.5;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, .25);
+  font-family: var(--font-display);
+  font-size: 20px !important;
+  font-style: italic;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .35) !important;
 }
 
 @media (max-width: 650px) {
-  .tn-about__decoration::before {
-    inset: 18px !important;
-    top: 18px !important;
-    right: 18px !important;
-    bottom: 18px !important;
-    left: 18px !important;
+  .tn-about .tn-about__decoration {
+    min-height: 320px !important;
+    padding: 24px !important;
   }
 
-  .tn-about__decoration img {
-    width: 240px !important;
-    max-width: 78% !important;
+  .tn-about .tn-about__decoration::before {
+    width: min(280px, calc(100% - 36px)) !important;
   }
 
-  .tn-about__decoration span {
-    max-width: 230px;
-    font-size: 17px;
+  .tn-about .tn-about__decoration img {
+    width: 245px !important;
+    max-width: 84% !important;
+    max-height: 130px !important;
+  }
+
+  .tn-about .tn-about__decoration span {
+    max-width: 220px !important;
+    font-size: 18px !important;
   }
 }
