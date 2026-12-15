@@ -1733,3 +1733,357 @@ p,span,a,button,input,textarea,select,label {
 @media (max-width: 380px) {
   .tn-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Customer-site refinement: visual development below the hero only. */
+.tn-nav {
+  background: rgba(16, 38, 25, 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(248, 232, 217, 0.16);
+  box-shadow: 0 8px 28px rgba(16, 24, 15, 0.18);
+}
+
+.tn-nav nav a {
+  position: relative;
+  padding: 9px 0;
+  transition: color .22s ease, opacity .22s ease;
+}
+
+.tn-nav nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 1px;
+  background: #c5d3b3;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .22s ease;
+}
+
+.tn-nav nav a:hover {
+  color: #c5d3b3;
+}
+
+.tn-nav nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.tn-nav__cart {
+  transition: transform .22s ease, background .22s ease, box-shadow .22s ease;
+}
+
+.tn-nav__cart:hover {
+  transform: translateY(-2px);
+  background: var(--green-light);
+  box-shadow: 0 7px 16px rgba(0, 0, 0, .2);
+}
+
+.tn-nav__mobile-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgba(248, 232, 217, .28);
+  border-radius: 50%;
+  background: rgba(248, 232, 217, .1);
+  color: var(--cream);
+  transition: background .2s ease, transform .2s ease;
+}
+
+.tn-nav__mobile-toggle:hover {
+  background: rgba(248, 232, 217, .2);
+  transform: translateY(-1px);
+}
+
+/* Soft color bridges connect the cream, matcha and coffee sections. */
+.tn-popular {
+  background-color: var(--green);
+  background-image:
+    radial-gradient(ellipse at 8% 8%, rgba(197, 211, 179, .12), transparent 34%),
+    radial-gradient(ellipse at 94% 88%, rgba(197, 211, 179, .1), transparent 30%),
+    linear-gradient(180deg, #102619 0%, #183322 100%);
+}
+
+.tn-popular::after,
+.tn-menu::after,
+.tn-about::after,
+.tn-contact::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 54px;
+  pointer-events: none;
+}
+
+.tn-popular::after {
+  background: linear-gradient(180deg, transparent, rgba(248, 232, 217, .16));
+}
+
+.tn-menu {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(ellipse at 90% 12%, rgba(168, 185, 138, .2), transparent 32%),
+    radial-gradient(ellipse at 8% 88%, rgba(196, 154, 113, .15), transparent 30%),
+    linear-gradient(180deg, #f8e8d9 0%, #f5e5d5 100%);
+}
+
+.tn-menu::after {
+  background: linear-gradient(180deg, transparent, rgba(16, 38, 25, .12));
+}
+
+.tn-about {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 90% 15%, rgba(168, 185, 138, .16), transparent 30%),
+    linear-gradient(145deg, #102619 0%, #193b28 58%, #102619 100%);
+}
+
+.tn-about::before {
+  display: block;
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -150px;
+  right: -110px;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(215, 223, 189, .15);
+  border-radius: 48% 52% 62% 38%;
+  box-shadow:
+    0 0 0 24px rgba(215, 223, 189, .035),
+    0 0 0 50px rgba(215, 223, 189, .025);
+  transform: rotate(28deg);
+}
+
+.tn-about::after {
+  background: linear-gradient(180deg, transparent, rgba(241, 223, 208, .13));
+}
+
+.tn-about__decoration {
+  border-color: rgba(215, 223, 189, .34);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(168, 185, 138, .2), transparent 68%),
+    rgba(248, 232, 217, .035);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.tn-about__decoration:hover {
+  transform: translateY(-5px) rotate(2deg);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, .28);
+}
+
+.tn-contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 85%, rgba(168, 185, 138, .2), transparent 34%),
+    linear-gradient(180deg, #f1dfd0 0%, #f8e8d9 100%);
+}
+
+.tn-contact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -115px;
+  right: -70px;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(86, 49, 36, .12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 20px rgba(86, 49, 36, .035), 0 0 0 42px rgba(86, 49, 36, .025);
+}
+
+.tn-contact::after {
+  background: linear-gradient(180deg, transparent, rgba(16, 38, 25, .12));
+}
+
+.tn-contact__card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(248, 232, 217, .13);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(168, 185, 138, .2), transparent 42%),
+    linear-gradient(145deg, #193b28, #102619);
+  box-shadow: 0 20px 42px rgba(16, 38, 25, .2);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+
+.tn-contact__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 48px rgba(16, 38, 25, .25);
+}
+
+.tn-footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(248, 232, 217, .12);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(168, 185, 138, .14), transparent 32%),
+    linear-gradient(115deg, #0b1c11, #25170f);
+}
+
+.tn-footer button {
+  padding: 9px 13px;
+  border: 1px solid rgba(248, 232, 217, .28);
+  border-radius: 30px;
+  transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.tn-footer button:hover {
+  color: var(--green);
+  background: var(--cream);
+  border-color: var(--cream);
+  transform: translateY(-2px);
+}
+
+/* Consistent interaction feedback for customer controls, excluding the untouched hero. */
+.tn-site button:not(.tn-nav__mobile-toggle),
+.tn-site a:not(.tn-hero a) {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: .22s;
+  transition-timing-function: ease;
+}
+
+.tn-site button:not(:disabled):not(.tn-nav__mobile-toggle):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(48, 31, 20, .14);
+}
+
+.tn-site button:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+.tn-site :focus-visible {
+  outline: 2px solid #a8b98a;
+  outline-offset: 3px;
+}
+
+.tn-filters button:hover {
+  background: rgba(16, 38, 25, .08);
+  box-shadow: 0 5px 14px rgba(16, 38, 25, .1);
+}
+
+.tn-filters button.active:hover {
+  background: var(--green-light);
+  color: var(--cream);
+}
+
+.tn-card__add:hover,
+.tn-stepper button:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 5px 12px rgba(16, 38, 25, .2);
+}
+
+.tn-text-link {
+  transition: color .2s ease, gap .2s ease;
+}
+
+.tn-text-link:hover {
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .tn-nav {
+    position: absolute;
+    height: 70px;
+    gap: 12px;
+  }
+
+  .tn-nav__brand img {
+    height: 31px;
+  }
+
+  .tn-nav__mobile-toggle {
+    display: grid;
+    margin-left: auto;
+  }
+
+  .tn-nav nav,
+  .tn-nav nav.is-open {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 5%;
+    left: 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid rgba(248, 232, 217, .16);
+    border-radius: 16px;
+    background: rgba(16, 38, 25, .97);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, .24);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-7px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+  }
+
+  .tn-nav nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .tn-nav nav a {
+    padding: 13px 14px;
+    border-radius: 9px;
+    font-size: 10px;
+  }
+
+  .tn-nav nav a:hover {
+    background: rgba(248, 232, 217, .1);
+  }
+
+  .tn-nav nav a::after {
+    display: none;
+  }
+
+  .tn-nav__logo,
+  .tn-nav__actions > .tn-pill {
+    display: none;
+  }
+
+  .tn-nav__actions {
+    gap: 0;
+  }
+
+  .tn-nav__cart {
+    width: 38px;
+    height: 38px;
+  }
+
+  .tn-popular,
+  .tn-menu,
+  .tn-contact {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+
+  .tn-about {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tn-site *,
+  .tn-site *::before,
+  .tn-site *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
