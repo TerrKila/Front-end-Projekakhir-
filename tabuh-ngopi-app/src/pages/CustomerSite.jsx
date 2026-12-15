@@ -177,12 +177,17 @@ export default function CustomerSite({ onOwner }) {
           className="tn-nav__mobile-toggle"
           aria-label={navOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
           aria-expanded={navOpen}
+          aria-controls="customer-navigation"
           onClick={() => setNavOpen(open => !open)}
         >
           {navOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
 
-        <nav className={navOpen ? 'is-open' : ''}>
+        <nav
+          id="customer-navigation"
+          className={`tn-nav__links ${navOpen ? 'is-open' : ''}`}
+          aria-label="Navigasi utama"
+        >
           <a href="#home" onClick={() => setNavOpen(false)}>BERANDA</a>
           <a href="#popular" onClick={() => setNavOpen(false)}>POPULER</a>
           <a href="#menu" onClick={() => setNavOpen(false)}>MENU</a>
