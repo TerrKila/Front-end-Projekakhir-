@@ -2789,3 +2789,83 @@ p,span,a,button,input,textarea,select,label {
   .tn-benefits { grid-template-columns: 1fr 1fr; }
   .tn-benefits article:nth-child(odd) { border-left: 0; }
 }
+
+/* ABOUT DECORATION FINAL FIX — centered circle and readable logo */
+.tn-about__decoration {
+  position: relative !important;
+  isolation: isolate !important;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(255, 255, 255, .34), transparent 48%),
+    linear-gradient(145deg, #e4ebd8 0%, #d0ddbf 52%, #b9cba4 100%) !important;
+}
+
+/* Reset every old positioning value so the circle is centered in this panel. */
+.tn-about__decoration::before {
+  content: "";
+  position: absolute;
+  inset: 22px !important;
+  top: 22px !important;
+  right: 22px !important;
+  bottom: 22px !important;
+  left: 22px !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  z-index: 0 !important;
+  border: 1.5px solid rgba(39, 72, 46, .42) !important;
+  border-radius: 50% !important;
+  box-shadow:
+    0 0 0 9px rgba(39, 72, 46, .045),
+    inset 0 0 24px rgba(255, 255, 255, .12);
+  pointer-events: none;
+}
+
+.tn-about__decoration img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 280px !important;
+  max-width: 82% !important;
+  height: auto !important;
+  max-height: none !important;
+  transform: none !important;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 9px rgba(32, 45, 28, .18));
+}
+
+.tn-about__decoration span {
+  position: relative;
+  z-index: 1;
+  max-width: 280px;
+  color: #294832 !important;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .25);
+}
+
+@media (max-width: 650px) {
+  .tn-about__decoration::before {
+    inset: 18px !important;
+    top: 18px !important;
+    right: 18px !important;
+    bottom: 18px !important;
+    left: 18px !important;
+  }
+
+  .tn-about__decoration img {
+    width: 240px !important;
+    max-width: 78% !important;
+  }
+
+  .tn-about__decoration span {
+    max-width: 230px;
+    font-size: 17px;
+  }
+}
