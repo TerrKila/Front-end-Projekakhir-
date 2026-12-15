@@ -245,10 +245,11 @@ export default function CustomerSite({ onOwner }) {
           </div>
         </section>
 
-        <div className="tn-popular-ribbon">
-          <span>FRESHLY BREWED</span>
-          <span>MADE WITH LOVE</span>
-          <span>ENJOY YOUR MOMENT</span>
+        <div className="tn-popular-ribbon" aria-label="Keunggulan Tabuh Ngopi">
+          <span><i>✦</i> FRESHLY BREWED</span>
+          <span><i>✦</i> MADE WITH LOVE</span>
+          <span><i>✦</i> COFFEE & MATCHA MOMENTS</span>
+          <span><i>✦</i> ENJOY YOUR DAY</span>
         </div>
 
         <section id="popular" className="tn-popular">
