@@ -11,6 +11,10 @@ import {
   Phone,
   CheckCircle2,
   Star,
+  Coffee,
+  Leaf,
+  Heart,
+  Award,
 } from 'lucide-react';
 import { menuItems, formatRupiah } from '../data/menu';
 import ProductCard from '../components/ProductCard';
@@ -252,24 +256,25 @@ export default function CustomerSite({ onOwner }) {
           <span><i>✦</i> ENJOY YOUR DAY</span>
         </div>
 
-        <section id="popular" className="tn-popular">
-          <div className="tn-section-heading">
-            <div>
-              <span className="tn-section-eyebrow">OUR CUSTOMER FAVORITES</span>
-              <h2>Menu <i>Populer</i></h2>
-              <p>Pilihan favorit untuk menemani waktu jedamu.</p>
-            </div>
-            <a href="#menu" className="tn-text-link">
-              Lihat semua menu <ArrowRight size={16} />
-            </a>
-          </div>
+        <section className="tn-benefits" aria-label="Keunggulan Tabuh Ngopi">
+          <article><span className="tn-benefits__icon"><Coffee size={27} /></span><h3>Racikan Berkualitas</h3><p>Kopi dan matcha pilihan, diracik dengan sepenuh hati.</p></article>
+          <article><span className="tn-benefits__icon"><Leaf size={27} /></span><h3>Bahan Pilihan</h3><p>Bahan segar untuk rasa yang konsisten di setiap gelas.</p></article>
+          <article><span className="tn-benefits__icon"><Award size={27} /></span><h3>Dibuat Fresh</h3><p>Setiap pesanan disiapkan saat kamu memesannya.</p></article>
+          <article><span className="tn-benefits__icon"><Heart size={27} /></span><h3>Teman Waktu Jeda</h3><p>Temukan rasa nyaman dalam momen sederhana.</p></article>
+        </section>
 
-          <div className="tn-grid">
+        <section id="popular" className="tn-popular">
+          <div className="tn-popular__intro">
+            <span className="tn-section-eyebrow">PILIHAN FAVORIT</span>
+            <h2>Popular<br /><i>Drinks</i></h2>
+            <p>Temukan minuman favorit yang dibuat fresh untuk menemani waktu jedamu.</p>
+            <a href="#menu" className="tn-popular__cta">Lihat Semua Menu <ArrowRight size={15} /></a>
+            <span className="tn-popular__note">COFFEE · MATCHA · GOOD MOOD</span>
+          </div>
+          <div className="tn-popular__products">
             {popular.map(item => (
               <div className="tn-popular__item" key={item.id}>
-                <span className="tn-popular__label">
-                  <Star size={11} fill="currentColor" /> Favorit
-                </span>
+                <span className="tn-popular__label"><Star size={11} fill="currentColor" /> Favorit</span>
                 <ProductCard item={item} onAdd={add} />
               </div>
             ))}
