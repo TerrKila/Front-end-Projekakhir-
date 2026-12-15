@@ -5,7 +5,9 @@ import {
   ShoppingBasket,
   Clock3,
   MapPin,
-  Instagram,
+  Facebook,
+  Menu,
+  X,
   Phone,
   CheckCircle2,
   Star,
@@ -32,6 +34,7 @@ export default function CustomerSite({ onOwner }) {
   const [orderId, setOrderId] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [navOpen, setNavOpen] = useState(false);
 
   const count = Object.values(cart).reduce(
     (sum, item) => sum + item.qty,
@@ -169,12 +172,22 @@ export default function CustomerSite({ onOwner }) {
           <img src="/assets/Name-cream.png" alt="Tabuh Ngopi" />
         </a>
 
-        <nav>
-          <a href="#home">BERANDA</a>
-          <a href="#popular">POPULER</a>
-          <a href="#menu">MENU</a>
-          <a href="#about">TENTANG KAMI</a>
-          <a href="#contact">KONTAK</a>
+        <button
+          type="button"
+          className="tn-nav__mobile-toggle"
+          aria-label={navOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+          aria-expanded={navOpen}
+          onClick={() => setNavOpen(open => !open)}
+        >
+          {navOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+
+        <nav className={navOpen ? 'is-open' : ''}>
+          <a href="#home" onClick={() => setNavOpen(false)}>BERANDA</a>
+          <a href="#popular" onClick={() => setNavOpen(false)}>POPULER</a>
+          <a href="#menu" onClick={() => setNavOpen(false)}>MENU</a>
+          <a href="#about" onClick={() => setNavOpen(false)}>TENTANG KAMI</a>
+          <a href="#contact" onClick={() => setNavOpen(false)}>KONTAK</a>
         </nav>
 
         <div className="tn-nav__actions">
@@ -372,7 +385,7 @@ export default function CustomerSite({ onOwner }) {
             <p>
               Informasi alamat dan jam operasional dapat ditambahkan di sini.
             </p>
-            <span><Instagram size={15} /> @tabuhngopi</span>
+            <span><Facebook size={15} /> Facebook Tabuh Ngopi</span>
             <span><Phone size={15} /> WhatsApp Tabuh Ngopi</span>
           </div>
         </section>
