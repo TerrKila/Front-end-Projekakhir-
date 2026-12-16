@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect,useRef, useState } from 'react';
 import {
   ArrowLeft,
   LayoutDashboard,
@@ -67,28 +67,70 @@ export default function OwnerDashboard({ onBack }) {
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [notifications, setNotifications] = useState([]);
+  const [showNotifications, setShowNotifications] = useState(false);
+
+  const previousOrderIds = useRef(new Set());
+  const firstLoad = useRef(true);
 
   useEffect(() => {
     refresh();
+
+    const interval = setInterval(() => {
+      refresh();
+    }, 15000);
+
+    return () => clearInterval(interval);
   }, [tab]);
 
   async function refresh() {
-    setLoading(true);
+  setLoading(true);
 
-    try {
-      const data =
-        tab === 'Riwayat pesanan'
-          ? await getOrderHistory()
-          : await getOrders();
+  try {
+    const incomingData = await getOrders();
 
-      setOrders((data || []).map(normalizeOrder).filter(isPaid));
-    } catch (error) {
-      console.error('Gagal mengambil pesanan:', error);
-      setOrders([]);
-    } finally {
-      setLoading(false);
+    const incomingOrders = (incomingData || [])
+      .map(normalizeOrder)
+      .filter(isPaid);
+
+    if (firstLoad.current) {
+      previousOrderIds.current = new Set(
+        incomingOrders.map(order => String(order.id))
+      );
+
+      firstLoad.current = false;
+    } else {
+      const newOrders = incomingOrders.filter(
+        order => !previousOrderIds.current.has(String(order.id))
+      );
+
+      if (newOrders.length > 0) {
+        setNotifications(current =>
+          [
+            ...newOrders,
+            ...current,
+          ].slice(0, 10)
+        );
+
+        previousOrderIds.current = new Set([
+          ...previousOrderIds.current,
+          ...incomingOrders.map(order => String(order.id)),
+        ]);
+      }
     }
+
+    const data =
+      tab === 'Riwayat pesanan'
+        ? await getOrderHistory()
+        : incomingData;
+
+    setOrders((data || []).map(normalizeOrder).filter(isPaid));
+  } catch (error) {
+    console.error('Gagal mengambil pesanan:', error);
+  } finally {
+    setLoading(false);
   }
+}
 
   async function changeStatus(id, status) {
     if (!selected || !isPaid(selected)) {
@@ -202,10 +244,56 @@ export default function OwnerDashboard({ onBack }) {
               <RefreshCw size={18} />
             </button>
 
-            <button className="notification-btn">
-              <Bell size={18} />
-              <i />
-            </button>
+             <button
+                className="notification-btn"
+                onClick={() => setShowNotifications(!showNotifications)}
+                title="Notifikasi"
+              >
+                <Bell size={18} />
+
+                {notifications.length > 0 && <i />}
+              </button>
+
+              {showNotifications && (
+                <div className="notification-panel">
+                  <div className="notification-header">
+                    <b>Notifikasi Pesanan</b>
+
+                    <button
+                      onClick={() => setNotifications([])}
+                    >
+                      Hapus semua
+                    </button>
+                  </div>
+
+                  {notifications.length === 0 ? (
+                    <p className="notification-empty">
+                      Belum ada notifikasi baru.
+                    </p>
+                  ) : (
+                    notifications.map((order, index) => (
+                      <button
+                        className="notification-item"
+                        key={`${order.id}-${index}`}
+                        onClick={() => {
+                          setSelected(order);
+                          setShowNotifications(false);
+                        }}
+                      >
+                        <b>Pesanan baru masuk</b>
+
+                        <span>
+                          {order.customer} · {order.source}
+                        </span>
+
+                        <small>
+                          {new Date(order.createdAt).toLocaleString('id-ID')}
+                        </small>
+                      </button>
+                    ))
+                  )}
+                </div>
+              )}
 
             <div className="owner-profile">
               <div>TN</div>
