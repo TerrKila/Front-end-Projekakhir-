@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import CustomerSite from './pages/CustomerSite';
@@ -11,7 +10,7 @@ import {
 import './styles.css';
 
 function OwnerLogin({ onLogin, onBack }) {
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -22,7 +21,7 @@ function OwnerLogin({ onLogin, onBack }) {
     setError('');
 
     try {
-      await loginOwner(email, password);
+      await loginOwner(username, password);
       onLogin();
     } catch (err) {
       setError(err.message);
@@ -37,12 +36,13 @@ function OwnerLogin({ onLogin, onBack }) {
         <h1>Tabuh Ngopi</h1>
         <p>Owner Portal</p>
 
-        <label>Email</label>
+        <label>Username</label>
         <input
-          type="email"
-          placeholder="Masukkan email owner"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          type="text"
+          placeholder="Masukkan username owner"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          autoComplete="username"
           required
         />
 
@@ -52,6 +52,7 @@ function OwnerLogin({ onLogin, onBack }) {
           placeholder="Masukkan password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          autoComplete="current-password"
           required
         />
 
