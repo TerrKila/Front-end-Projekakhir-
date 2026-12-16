@@ -2885,3 +2885,119 @@ p,span,a,button,input,textarea,select,label {
     font-size: 18px !important;
   }
 }
+
+
+/* INTERACTIVE BUTTON HOVER — all areas except the navbar */
+.tn-site main button,
+.tn-site footer button,
+.tn-site .cart-drawer button,
+.tn-site .chat-panel button,
+.tn-site .tn-pill,
+.tn-site .tn-popular__cta,
+.tn-site .tn-contact a,
+.tn-site .tn-footer button,
+.owner-app button,
+.owner-app a.text-link,
+.owner-app a.whatsapp-link {
+  transition:
+    background-color .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease !important;
+}
+
+/* Main customer-page action buttons */
+.tn-site main .tn-pill--brown:hover,
+.tn-site main .btn-brown:hover,
+.tn-site main .btn-dark:hover,
+.tn-site main .tn-card__add:hover,
+.tn-site main .tn-stepper button:hover,
+.tn-site .cart-drawer button:hover,
+.tn-site .chat-panel button:hover,
+.tn-site footer button:hover {
+  background-color: #31523b !important;
+  color: #f1e6d2 !important;
+  border-color: #a8b98a !important;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, .2);
+}
+
+/* Cream and outline buttons keep a contrasting, palette-matched hover */
+.tn-site main .tn-pill--cream:hover,
+.tn-site main .btn-cream:hover,
+.tn-site main .tn-popular__cta:hover {
+  background-color: #a8b98a !important;
+  color: #102619 !important;
+  border-color: #31523b !important;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(16, 38, 25, .18);
+}
+
+.tn-site main .tn-pill--outline:hover,
+.tn-site main .btn-outline-cream:hover {
+  background-color: #f1e6d2 !important;
+  color: #102619 !important;
+  border-color: #a8b98a !important;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, .18);
+}
+
+/* Category filters */
+.tn-site main .tn-filters button:hover {
+  background-color: #dce5d1 !important;
+  color: #102619 !important;
+  border-color: #31523b !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 13px rgba(16, 38, 25, .12);
+}
+
+.tn-site main .tn-filters button.active:hover {
+  background-color: #31523b !important;
+  color: #f1e6d2 !important;
+  border-color: #a8b98a !important;
+}
+
+/* Small quantity controls */
+.tn-site main .tn-stepper button:hover,
+.tn-site main .tn-card__add:hover,
+.tn-site .cart-drawer .qty-control button:hover {
+  background-color: #31523b !important;
+  color: #f1e6d2 !important;
+  border-color: #a8b98a !important;
+}
+
+/* Floating assistant and chat actions */
+.tn-site .chat-fab:hover,
+.tn-site .chat-panel .chat-compose button:hover,
+.tn-site .chat-panel .icon-btn:hover,
+.tn-site .cart-drawer .icon-btn:hover {
+  background-color: #31523b !important;
+  color: #f1e6d2 !important;
+  border-color: #a8b98a !important;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, .22);
+}
+
+/* Owner dashboard actions — navbar is not included */
+.owner-app button:not(:disabled):hover,
+.owner-app a.text-link:hover,
+.owner-app a.whatsapp-link:hover {
+  background-color: #31523b !important;
+  color: #f1e6d2 !important;
+  border-color: #a8b98a !important;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(16, 38, 25, .18);
+}
+
+.owner-app button.selected:hover {
+  background-color: #31523b !important;
+  color: #f1e6d2 !important;
+}
+
+.tn-site button:disabled,
+.owner-app button:disabled {
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
