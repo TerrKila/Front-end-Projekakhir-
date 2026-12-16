@@ -367,7 +367,7 @@ export default function CustomerSite({ onOwner }) {
             </a>
           </div>
           <div className="tn-about__decoration">
-            <img src="/assets/logo-darkbrown.png" alt="Tabuh Ngopi" />
+            <img src="/assets/logo-greenlight.png" alt="Tabuh Ngopi" />
             <span>Jeda sejenak, pulihkan suasana.</span>
           </div>
         </section>
@@ -394,9 +394,9 @@ export default function CustomerSite({ onOwner }) {
             <MapPin />
             <h3>Visit our corner</h3>
             <p>
-              Informasi alamat dan jam operasional dapat ditambahkan di sini.
+              <a href="https://www.google.com/maps/place/TabuhNgopi/@-6.8889824,108.5000585,17z/data=!3m1!4b1!4m6!3m5!1s0x2e6f19fcd5774de9:0xa4a6719c7bf3c056!8m2!3d-6.8889824!4d108.5000585!16s%2Fg%2F11ft_6vlf3?entry=ttu&g_ep=EgoyMDI2MTAxOC4wIKXMDSoASAFQAw%3D%3D">Jl. Desa Sangkanurip, Dusun Pahing, RT.007/RW.003, Sangkanhurip, Kecamatan Cigandamekar, Kabupaten Kuningan, Jawa Barat</a>
             </p>
-            <span><Facebook size={15} /> Facebook Tabuh Ngopi</span>
+            <span><Facebook size={15} />sangkanaquaticc@gmail.com</span>
             <span><Phone size={15} /> WhatsApp Tabuh Ngopi</span>
           </div>
         </section>
