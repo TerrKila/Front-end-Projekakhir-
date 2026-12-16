@@ -1,35 +1,28 @@
-
-const API_BASE_URL = 'http://localhost:3000/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api';
 const TOKEN_KEY = 'tabuh_ngopi_owner_token';
 
-export async function loginOwner(email, password) {
+export async function loginOwner(username, password) {
   const response = await fetch(`${API_BASE_URL}/auth/login`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ username, password }),
   });
 
-  const result = await response.json();
+  const result = await response.json().catch(() => ({}));
 
   if (!response.ok) {
     throw new Error(result.message || 'Login gagal.');
   }
 
-  const token =
-    result.token ||
-    result.accessToken ||
-    result.data?.token ||
-    result.data?.accessToken;
-
-  if (!token) {
+  if (!result.success || !result.token) {
     throw new Error('Token tidak ditemukan pada respons backend.');
   }
 
-  localStorage.setItem(TOKEN_KEY, token);
+  localStorage.setItem(TOKEN_KEY, result.token);
 
-  return token;
+  return result.token;
 }
 
 export function getOwnerToken() {
