@@ -89,10 +89,20 @@ p,span,a,button,input,textarea,select,label {
   font-size: 12px;
   font-weight: 700;
   transition: .2s;
+  transition:
+  background 0.3s ease,
+  color 0.3s ease,
+  border-color 0.3s ease,
+  transform 0.3s ease,
+  box-shadow 0.3s ease;
 }
 
-.btn:hover {
-  transform: translateY(-2px);
+.btn-outline-cream:hover ,.btn:hover {
+  background: #31523b;
+  color: #f1e6d2;
+  border-color: #a8b98a;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.2);
 }
 
 .btn-small {
@@ -120,6 +130,7 @@ p,span,a,button,input,textarea,select,label {
   border: 1px solid var(--cream);
   color: var(--cream);
 }
+
 
 .full {
   width: 100%;
@@ -681,7 +692,7 @@ p,span,a,button,input,textarea,select,label {
   font-size: 13px;
   line-height: 1.9;
 }
-.tn-about__decoration {
+.tn-about .tn-about__decoration {
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
@@ -690,49 +701,51 @@ p,span,a,button,input,textarea,select,label {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 14px;
 
-  width: 340px;
-  height: 340px;
+  width: 440px;
+  height: 420px;
   padding: 42px;
 
-  
-  border: 1px solid rgba(49, 82, 59, 0.18);
-  border-radius: 28px;
+  border: 0;
+  border-radius: 0 24px 24px 0;
 
-  background: linear-gradient(
+ background: linear-gradient(
     145deg,
-    #e0e8d1 0%,
-    #cbd9b7 55%,
-    #b5c99d 100%
+    #31523b 0%,
+    #1d3825 52%,
+    #102619 100%
   );
-
   box-shadow:
-    0 18px 40px rgba(32, 60, 43, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    0 18px 40px rgba(60, 33, 21, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
 
   text-align: center;
 }
 
-.tn-about__decoration::before {
+.tn-about .tn-about__decoration::before {
   content: "";
   position: absolute;
   z-index: -1;
 
-  width: 285px;
-  height: 285px;
+  width: 330px;
+  height: 330px;
 
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 
-  border: 1.5px solid rgba(49, 82, 59, 0.35);
+  border: 1.5px solid #F1E6D2;
   border-radius: 50%;
+
+  box-shadow:
+    0 0 0 7px rgba(241, 230, 210, 0.12),
+    0 0 0 14px rgba(86, 49, 36, 0.08);
 
   pointer-events: none;
 }
 
-.tn-about__decoration img {
+.tn-about .tn-about__decoration img {
   position: relative;
   z-index: 2;
   display: block;
@@ -746,11 +759,12 @@ p,span,a,button,input,textarea,select,label {
   transform: scale(1.5);
   filter: drop-shadow(0 5px 8px rgba(32, 45, 28, 0.2));
 }
-.tn-about__decoration span {
+
+.tn-about .tn-about__decoration span {
   position: relative;
   z-index: 2;
   max-width: 250px;
-  color: #294832;
+  color: #F1E6D2;
   font-family: var(--font-display);
   font-size: 19px;
   font-style: italic;
@@ -758,7 +772,7 @@ p,span,a,button,input,textarea,select,label {
   line-height: 1.5;
 }
 
-.tn-contact {
+contact {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   align-items: center;
@@ -2788,139 +2802,4 @@ p,span,a,button,input,textarea,select,label {
   .tn-menu .tn-grid { grid-template-columns: 1fr; }
   .tn-benefits { grid-template-columns: 1fr 1fr; }
   .tn-benefits article:nth-child(odd) { border-left: 0; }
-}
-
-/* ABOUT DECORATION — final panel and centered circular frame */
-.tn-about .tn-about__decoration {
-  position: relative !important;
-  isolation: isolate !important;
-  box-sizing: border-box !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 16px !important;
-
-  /* Keep the right-hand rectangular panel; change its actual color. */
-  align-self: stretch !important;
-  justify-self: stretch !important;
-  width: auto !important;
-  height: auto !important;
-  min-height: 360px !important;
-  padding: 30px !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: linear-gradient(145deg, #e5ecd9 0%, #cbd9b8 58%, #b8c99f 100%) !important;
-  box-shadow: inset 1px 0 0 rgba(48, 75, 48, .08) !important;
-  overflow: hidden !important;
-}
-
-/* One circular border around BOTH the logo and the tagline. */
-.tn-about .tn-about__decoration::before {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  top: 50% !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: auto !important;
-  width: min(310px, calc(100% - 44px)) !important;
-  height: auto !important;
-  aspect-ratio: 1 / 1 !important;
-  inset: auto !important;
-  transform: translate(-50%, -50%) !important;
-  border: 1.5px solid rgba(42, 75, 48, .48) !important;
-  border-radius: 50% !important;
-  box-shadow: inset 0 0 0 8px rgba(255, 255, 255, .10) !important;
-  z-index: 0 !important;
-  pointer-events: none !important;
-}
-
-.tn-about .tn-about__decoration img {
-  position: relative !important;
-  z-index: 1 !important;
-  display: block !important;
-  width: 270px !important;
-  max-width: 86% !important;
-  height: auto !important;
-  max-height: 145px !important;
-  transform: none !important;
-  object-fit: contain !important;
-  filter: drop-shadow(0 5px 9px rgba(45, 35, 23, .18)) !important;
-}
-
-.tn-about .tn-about__decoration span {
-  position: relative !important;
-  z-index: 1 !important;
-  display: block !important;
-  max-width: 245px !important;
-  color: #294832 !important;
-  font-family: var(--font-display);
-  font-size: 20px !important;
-  font-style: italic;
-  font-weight: 700 !important;
-  line-height: 1.5 !important;
-  text-align: center !important;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, .35) !important;
-}
-
-@media (max-width: 650px) {
-  .tn-about .tn-about__decoration {
-    min-height: 320px !important;
-    padding: 24px !important;
-  }
-
-  .tn-about .tn-about__decoration::before {
-    width: min(280px, calc(100% - 36px)) !important;
-  }
-
-  .tn-about .tn-about__decoration img {
-    width: 245px !important;
-    max-width: 84% !important;
-    max-height: 130px !important;
-  }
-
-  .tn-about .tn-about__decoration span {
-    max-width: 220px !important;
-    font-size: 18px !important;
-  }
-}
-
-/* Unified hover style for every interactive button and CTA */
-.tn-site button:not(:disabled),
-.tn-site .tn-pill,
-.tn-site .tn-popular__cta,
-.tn-site .tn-contact a,
-.owner-app button:not(:disabled),
-.owner-app .owner-help a,
-.owner-app .whatsapp-link,
-.owner-app a.text-link {
-  transition:
-    background-color .25s ease,
-    color .25s ease,
-    border-color .25s ease,
-    transform .25s ease,
-    box-shadow .25s ease;
-}
-
-.tn-site button:not(:disabled):hover,
-.tn-site .tn-pill:hover,
-.tn-site .tn-popular__cta:hover,
-.tn-site .tn-contact a:hover,
-.owner-app button:not(:disabled):hover,
-.owner-app .owner-help a:hover,
-.owner-app .whatsapp-link:hover,
-.owner-app a.text-link:hover {
-  background: #31523b !important;
-  color: #f1e6d2 !important;
-  border-color: #a8b98a !important;
-  transform: translateY(-3px) !important;
-  box-shadow: 0 7px 18px rgba(0, 0, 0, .25) !important;
-}
-
-.tn-site button:disabled,
-.owner-app button:disabled {
-  cursor: not-allowed;
-  transform: none !important;
-  box-shadow: none !important;
 }
