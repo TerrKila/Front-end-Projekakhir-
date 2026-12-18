@@ -1,40 +1,39 @@
 import { useState } from 'react';
 import { Bot, X, Send, Sparkles } from 'lucide-react';
+import { sendChatMessage } from '../services/chatService';
 
 const starter = [
   {
     from: 'bot',
-    text: 'Halo! Selamat datang di Tabuh Ngopi ☕ Ada yang bisa saya bantu? Kamu bisa tanya rekomendasi menu, rasa, atau harga.',
+    text: 'Halo! Selamat datang di Tabuh Ngopi. Ada yang bisa saya bantu? Kamu bisa tanya rekomendasi menu, rasa, harga, atau status pesanan.',
   },
 ];
 
 export default function ChatAssistant() {
   const [open, setOpen] = useState(false),
     [messages, setMessages] = useState(starter),
-    [value, setValue] = useState('');
+    [value, setValue] = useState(''),
+    [sending, setSending] = useState(false),
+    [error, setError] = useState('');
 
-  function send(e) {
+  async function send(e) {
     e.preventDefault();
-    if (!value.trim()) return;
+    if (sending || !value.trim()) return;
 
     const q = value.trim();
     setMessages((m) => [...m, { from: 'user', text: q }]);
     setValue('');
+    setSending(true);
+    setError('');
 
-    let answer =
-      'Terima kasih sudah bertanya! Untuk informasi lebih detail, kamu bisa melihat menu kami atau menghubungi tim Tabuh Ngopi melalui WhatsApp.';
-
-    if (/matcha/i.test(q))
-      answer =
-        'Kalau suka rasa creamy dan earthy, coba Brown Sugar Matcha Latte atau Butterscotch Matcha Latte kami. Keduanya tersedia dengan harga Rp20.000.';
-    else if (/kopi|coffee|espresso/i.test(q))
-      answer =
-        'Untuk pilihan kopi, kamu bisa mencoba Coffee Americano (Rp10.000), Coffee Latte (Rp15.000), atau Brown Sugar Coffee Latte (Rp15.000).';
-    else if (/jam|buka|lokasi|alamat/i.test(q))
-      answer =
-        'Untuk jam operasional dan lokasi terbaru, silakan cek bagian Kontak di website atau hubungi kami melalui WhatsApp.';
-
-    setTimeout(() => setMessages((m) => [...m, { from: 'bot', text: answer }]), 350);
+    try {
+      const reply = await sendChatMessage(q);
+      setMessages((m) => [...m, { from: 'bot', text: reply }]);
+    } catch (sendError) {
+      setError(sendError.message || 'Pesan gagal dikirim. Silakan coba lagi.');
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -56,7 +55,7 @@ export default function ChatAssistant() {
             <div>
               <b>Tabuh Assistant</b>
               <small>
-                <i /> Siap membantu
+                <i /> {sending ? 'Sedang membalas' : 'Siap membantu'}
               </small>
             </div>
             <button className="icon-btn" onClick={() => setOpen(false)}>
@@ -77,14 +76,18 @@ export default function ChatAssistant() {
               value={value}
               onChange={(e) => setValue(e.target.value)}
               placeholder="Tulis pesan..."
+              maxLength={1000}
+              disabled={sending}
+              aria-label="Pesan untuk asisten"
             />
-            <button aria-label="Kirim">
+            <button aria-label="Kirim" disabled={sending || !value.trim()}>
               <Send size={17} />
             </button>
           </form>
 
+          {error && <small className="chat-error" role="alert">{error}</small>}
           <small className="chat-disclaimer">
-            Demo assistant · sambungkan AI API milikmu nanti
+            Didukung AI Tabuh Ngopi
           </small>
         </section>
       )}

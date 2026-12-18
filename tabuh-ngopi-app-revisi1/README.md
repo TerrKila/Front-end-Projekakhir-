@@ -20,13 +20,15 @@ npm run preview
 
 - **Customer website**: hero, menu dengan filter kategori, product cards, keranjang, checkout, about, contact.
 - **Pesanan banyak**: jika total kuantitas item di keranjang **lebih dari 10**, checkout langsung membuka WhatsApp dengan ringkasan item. Ganti `WA_NUMBER` di `src/pages/CustomerSite.jsx` dengan nomor bisnis dalam format internasional tanpa `+`.
-- **AI assistant**: komponen mandiri `src/components/ChatAssistant.jsx`. Saat ini memakai jawaban demo berbasis kata kunci, belum memanggil model AI. Integrasikan endpoint AI milikmu di fungsi `send()` atau pindahkan ke service tersendiri.
+- **AI assistant**: `src/components/ChatAssistant.jsx` mengirim pesan ke backend aggregator, lalu backend meneruskannya ke AI Service.
 - **Owner dashboard**: ringkasan, daftar pesanan aktif, filter channel, pencarian, detail pesanan, ubah status, dan riwayat.
 - **Demo persistence**: `src/services/orderService.js` menyimpan data demo di `localStorage`, sehingga pesanan dari customer website terlihat di owner dashboard pada browser yang sama.
 
-## Integrasi API milikmu nanti
+## Integrasi API
 
-Ganti implementasi pada `src/services/orderService.js` dengan `fetch()` ke backend-mu. Sesuaikan bentuk response untuk field order: `id`, `customer`, `phone`, `source`, `items[{name,qty,price}]`, `total`, `status`, `createdAt`, `note`.
+Frontend menggunakan `VITE_API_BASE_URL` sebagai alamat API (default `http://localhost:3000/api`). Jalankan backend aggregator dan atur `FRONTEND_ORIGIN` di backend ke origin Vite (default `http://localhost:5173`). Untuk chatbot, backend perlu dikonfigurasi dengan `AI_SERVICE_URL` dan AI Service harus menggunakan database PostgreSQL yang sama. Chatbot membuat sesi anonim dan menyimpan ID pengunjung/sesi di browser.
+
+`src/services/orderService.js` menghubungkan dashboard ke endpoint backend untuk pesanan GrabFood. Pesanan Website masih disimpan secara demo di `localStorage`; API checkout/pembayaran Website belum tersedia. Bentuk pesanan frontend: `id`, `customer`, `phone`, `source`, `items[{name,qty,price}]`, `total`, `status`, `createdAt`, `note`.
 
 `src/services/channelAdapters.js` adalah titik sambung channel marketplace. Untuk alur live yang aman, gunakan:
 
