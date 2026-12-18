@@ -44,6 +44,7 @@ function isPaid(order) {
 
 function normalizeBackendOrder(order) {
   const customer = order.customer || {};
+  const backendId = order.orderId || order.orderNumber;
 
   const statusMap = {
     ACCEPTED: 'Baru',
@@ -56,8 +57,8 @@ function normalizeBackendOrder(order) {
 
   return {
     ...order,
-    id: order.id || order.orderId || order.orderNumber,
-    backendId: order.orderId || order.orderNumber,
+    id: backendId || order.id,
+    backendId,
     source: 'GrabFood',
     platform: 'GrabFood',
     customer:
