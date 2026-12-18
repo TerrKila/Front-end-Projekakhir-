@@ -45,8 +45,10 @@ function isPaid(order) {
 function normalizeBackendOrder(order) {
   const customer = order.customer || {};
   const backendId = order.orderId || order.orderNumber;
+  const platform = order.platform || order.source || 'GrabFood';
 
   const statusMap = {
+    PENDING_PAYMENT: 'Menunggu Pembayaran',
     ACCEPTED: 'Baru',
     ALLOCATING: 'Diproses',
     PROCESSING: 'Diproses',
@@ -59,15 +61,16 @@ function normalizeBackendOrder(order) {
     ...order,
     id: backendId || order.id,
     backendId,
-    source: 'GrabFood',
-    platform: 'GrabFood',
+    source: platform,
+    platform,
+    paymentStatus: order.paymentStatus || order.payment_status || 'paid',
     customer:
       typeof customer === 'string'
         ? customer
         : customer.name || 'Pelanggan',
     phone:
       typeof customer === 'object'
-        ? customer.phone || ''
+        ? customer.phone || customer.phones || ''
         : order.phone || '',
     createdAt: order.orderTime || order.created_at || new Date().toISOString(),
     note: order.notes || order.note || '',
@@ -112,7 +115,7 @@ async function fetchBackendOrders(endpoint) {
     throw new Error('Format respons pesanan backend tidak sesuai.');
   }
 
-  return result.data.map(normalizeBackendOrder).filter(isPaid);
+  return result.data.map(normalizeBackendOrder);
 }
 
 export async function getOrders() {
@@ -121,7 +124,6 @@ export async function getOrders() {
     Promise.resolve(
       getLocalOrders().filter(
         order =>
-          isPaid(order) &&
           !['Selesai', 'Dibatalkan'].includes(order.status)
       )
     ),
@@ -136,7 +138,6 @@ export async function getOrderHistory() {
     Promise.resolve(
       getLocalOrders().filter(
         order =>
-          isPaid(order) &&
           ['Selesai', 'Dibatalkan'].includes(order.status)
       )
     ),
@@ -212,18 +213,21 @@ export async function updateOrderStatus(id, status) {
 }
 
 export async function saveOrder(order) {
-  const orders = getLocalOrders();
+  const result = await request('/orders', {
+    method: 'POST',
+    body: JSON.stringify({
+      customer: order.customer,
+      items: order.items.map(item => ({
+        id: item.id,
+        quantity: item.qty,
+      })),
+      notes: order.note,
+    }),
+  });
 
-  const newOrder = {
-    ...order,
-    source: 'Website',
-    status: 'Menunggu Pembayaran',
-    paymentStatus: 'pending',
-    paymentMethod: null,
-  };
+  if (!result.success || !result.data) {
+    throw new Error('Backend tidak mengembalikan pesanan yang dibuat.');
+  }
 
-  orders.unshift(newOrder);
-  setLocalOrders(orders);
-
-  return newOrder;
+  return normalizeBackendOrder(result.data);
 }

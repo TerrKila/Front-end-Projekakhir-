@@ -72,11 +72,6 @@ export default function CartDrawer({ open, onClose, cart, onQty, onCheckout }) {
                 Lanjutkan Pesanan <ArrowRight size={16} />
               </button>
 
-              {count > 10 && (
-                <p className="bulk-note">
-                  Pesanan lebih dari 10 item akan diarahkan ke WhatsApp.
-                </p>
-              )}
             </div>
           </>
         )}
