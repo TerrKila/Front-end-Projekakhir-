@@ -9,6 +9,75 @@ const starter = [
   },
 ];
 
+function renderInlineFormatting(text) {
+  return text.split(/(\*\*.+?\*\*)/g).map((part, index) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={index}>{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    ),
+  );
+}
+
+function renderFormattedMessage(text) {
+  const lines = text.replace(/[ \t]+(?=\d+\.\s+\*\*)/g, '\n').split('\n');
+  const blocks = [];
+  let paragraph = [];
+  let list = [];
+  let listType = '';
+
+  function flushParagraph() {
+    if (!paragraph.length) return;
+    blocks.push(
+      <p key={`paragraph-${blocks.length}`}>
+        {paragraph.map((line, index) => (
+          <span key={index}>
+            {index > 0 && <br />}
+            {renderInlineFormatting(line)}
+          </span>
+        ))}
+      </p>,
+    );
+    paragraph = [];
+  }
+
+  function flushList() {
+    if (!list.length) return;
+    const List = listType === 'ordered' ? 'ol' : 'ul';
+    blocks.push(
+      <List key={`list-${blocks.length}`}>
+        {list.map((item, index) => (
+          <li key={index}>{renderInlineFormatting(item)}</li>
+        ))}
+      </List>,
+    );
+    list = [];
+    listType = '';
+  }
+
+  lines.forEach((line) => {
+    const orderedItem = line.match(/^\s*\d+\.\s+(.+)/);
+    const unorderedItem = line.match(/^\s*[-*]\s+(.+)/);
+    const item = orderedItem || unorderedItem;
+    const nextListType = orderedItem ? 'ordered' : unorderedItem ? 'unordered' : '';
+
+    if (item) {
+      flushParagraph();
+      if (listType && listType !== nextListType) flushList();
+      listType = nextListType;
+      list.push(item[1]);
+    } else {
+      flushList();
+      if (line.trim()) paragraph.push(line);
+      else flushParagraph();
+    }
+  });
+
+  flushParagraph();
+  flushList();
+  return blocks;
+}
+
 export default function ChatAssistant() {
   const [open, setOpen] = useState(false),
     [messages, setMessages] = useState(starter),
@@ -66,7 +135,7 @@ export default function ChatAssistant() {
           <div className="chat-messages">
             {messages.map((m, i) => (
               <div key={i} className={'bubble ' + m.from}>
-                {m.text}
+                {m.from === 'bot' ? renderFormattedMessage(m.text) : m.text}
               </div>
             ))}
           </div>

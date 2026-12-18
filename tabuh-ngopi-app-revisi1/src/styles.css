@@ -954,6 +954,11 @@ contact {
 .tn-bubble small { display: block; margin-bottom: 3px; color: #8a6b55; font-size: 9px; }
 .tn-bubble--bot, .bubble.bot { align-self: flex-start; border-bottom-left-radius: 3px; }
 .tn-bubble--user, .bubble.user { align-self: flex-end; border-bottom-right-radius: 3px; background: #294832; color: white; }
+.bubble-content > :first-child { margin-top: 0; }
+.bubble-content > :last-child { margin-bottom: 0; }
+.bubble-content p { margin: 0 0 8px; }
+.bubble-content ol, .bubble-content ul { margin: 6px 0; padding-left: 20px; }
+.bubble-content li + li { margin-top: 5px; }
 .tn-chat__compose, .chat-compose {
   display: flex;
   align-items: center;
