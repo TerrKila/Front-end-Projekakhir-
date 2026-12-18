@@ -90,8 +90,7 @@ export default function OwnerDashboard({ onBack }) {
     const incomingData = await getOrders();
 
     const incomingOrders = (incomingData || [])
-      .map(normalizeOrder)
-      .filter(isPaid);
+      .map(normalizeOrder);
 
     if (firstLoad.current) {
       previousOrderIds.current = new Set(
@@ -124,7 +123,7 @@ export default function OwnerDashboard({ onBack }) {
         ? await getOrderHistory()
         : incomingData;
 
-    setOrders((data || []).map(normalizeOrder).filter(isPaid));
+    setOrders((data || []).map(normalizeOrder));
   } catch (error) {
     console.error('Gagal mengambil pesanan:', error);
   } finally {
@@ -458,7 +457,7 @@ export default function OwnerDashboard({ onBack }) {
         </footer>
       </main>
 
-      {selected && isPaid(selected) && (
+      {selected && (
         <div
           className="detail-backdrop"
           onClick={() => setSelected(null)}
@@ -498,7 +497,7 @@ export default function OwnerDashboard({ onBack }) {
 
             <div className="detail-section">
               <small>STATUS PEMBAYARAN</small>
-              <h3>Lunas</h3>
+              <h3>{isPaid(selected) ? 'Lunas' : 'Menunggu pembayaran'}</h3>
             </div>
 
             <div className="detail-section">
@@ -548,7 +547,10 @@ export default function OwnerDashboard({ onBack }) {
                 onChange={event =>
                   changeStatus(selected.id, event.target.value)
                 }
-                disabled={['Selesai', 'Dibatalkan'].includes(selected.status)}
+                disabled={
+                  !isPaid(selected) ||
+                  ['Selesai', 'Dibatalkan'].includes(selected.status)
+                }
               >
                 {statuses.map(status => (
                   <option key={status}>{status}</option>

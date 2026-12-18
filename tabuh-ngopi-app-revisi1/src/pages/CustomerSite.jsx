@@ -45,6 +45,7 @@ export default function CustomerSite({ onOwner }) {
     note: '',
   });
   const [orderId, setOrderId] = useState('');
+  const [orderTotal, setOrderTotal] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [navOpen, setNavOpen] = useState(false);
@@ -111,25 +112,6 @@ export default function CustomerSite({ onOwner }) {
   function checkoutNow() {
     if (count === 0) return;
 
-    if (count > 10) {
-      const lines = Object.values(cart)
-        .map(
-          item =>
-            `${item.name} x${item.qty} — ${formatRupiah(
-              item.qty * item.price
-            )}`
-        )
-        .join('\n');
-
-      const msg = `Halo Tabuh Ngopi, saya ingin memesan dalam jumlah banyak:\n${lines}\nTotal: ${formatRupiah(total)}\nNama: ${customer.name || '-'}`;
-
-      window.open(
-        `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,
-        '_blank'
-      );
-      return;
-    }
-
     setError('');
     setCartOpen(false);
     setCheckout(true);
@@ -143,27 +125,14 @@ export default function CustomerSite({ onOwner }) {
     setSaving(true);
     setError('');
 
-    const order = {
-      id: 'TN-' + Date.now().toString().slice(-6),
-      customer: customer.name,
-      phone: customer.phone,
-      source: 'Website',
-      items: Object.values(cart).map(item => ({
-        name: item.name,
-        qty: item.qty,
-        price: item.price,
-      })),
-      total,
-      status: 'Menunggu Pembayaran',
-      paymentStatus: 'pending',
-      paymentMethod: null,
-      createdAt: new Date().toISOString(),
-      note: customer.note,
-    };
-
     try {
-      await saveOrder(order);
+      const order = await saveOrder({
+        customer,
+        items: Object.values(cart),
+        note: customer.note,
+      });
       setOrderId(order.id);
+      setOrderTotal(order.total);
       setCheckout(false);
       setPayment(true);
     } catch (err) {
@@ -176,6 +145,7 @@ export default function CustomerSite({ onOwner }) {
   function closePayment() {
     setPayment(false);
     setOrderId('');
+    setOrderTotal(0);
     setCart({});
     setCustomer({
       name: '',
@@ -502,7 +472,7 @@ export default function CustomerSite({ onOwner }) {
 
             <div className="checkout-total">
               <span>Total pembayaran</span>
-              <b>{formatRupiah(total)}</b>
+              <b>{formatRupiah(orderTotal || total)}</b>
             </div>
 
             {error && <p className="payment-error">{error}</p>}
@@ -535,7 +505,7 @@ export default function CustomerSite({ onOwner }) {
             </div>
             <h2>Menunggu pembayaran</h2>
             <p className="muted">
-              Pesanan kamu sudah dicatat, tetapi belum lunas.
+              Pesanan kamu sudah dicatat di server, tetapi belum lunas.
               Owner belum dapat memproses pesanan ini.
             </p>
 
@@ -545,7 +515,7 @@ export default function CustomerSite({ onOwner }) {
             </div>
             <div className="checkout-total">
               <span>Total pembayaran</span>
-              <b>{formatRupiah(total)}</b>
+              <b>{formatRupiah(orderTotal)}</b>
             </div>
 
             <div className="payment-notice">

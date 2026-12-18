@@ -19,16 +19,18 @@ npm run preview
 ## Bagian aplikasi
 
 - **Customer website**: hero, menu dengan filter kategori, product cards, keranjang, checkout, about, contact.
-- **Pesanan banyak**: jika total kuantitas item di keranjang **lebih dari 10**, checkout langsung membuka WhatsApp dengan ringkasan item. Ganti `WA_NUMBER` di `src/pages/CustomerSite.jsx` dengan nomor bisnis dalam format internasional tanpa `+`.
+- **Checkout**: semua pesanan website dikirim ke backend; jumlah item tidak mengalihkan checkout ke WhatsApp.
 - **AI assistant**: `src/components/ChatAssistant.jsx` mengirim pesan ke backend aggregator, lalu backend meneruskannya ke AI Service.
 - **Owner dashboard**: ringkasan, daftar pesanan aktif, filter channel, pencarian, detail pesanan, ubah status, dan riwayat.
-- **Demo persistence**: `src/services/orderService.js` menyimpan data demo di `localStorage`, sehingga pesanan dari customer website terlihat di owner dashboard pada browser yang sama.
+- **Penyimpanan pesanan**: checkout memanggil `POST /api/orders`; backend menghitung ulang harga dan menyimpan pesanan agar dapat dilihat owner dari perangkat lain. Keranjang tetap disimpan di `localStorage`.
 
 ## Integrasi API
 
 Frontend menggunakan `VITE_API_BASE_URL` sebagai alamat API (default `http://localhost:3000/api`). Jalankan backend aggregator dan atur `FRONTEND_ORIGIN` di backend ke origin Vite (default `http://localhost:5173`). Untuk chatbot, backend perlu dikonfigurasi dengan `AI_SERVICE_URL` dan AI Service harus menggunakan database PostgreSQL yang sama. Chatbot membuat sesi anonim dan menyimpan ID pengunjung/sesi di browser.
 
-`src/services/orderService.js` menghubungkan dashboard ke endpoint backend untuk pesanan GrabFood. Pesanan Website masih disimpan secara demo di `localStorage`; API checkout/pembayaran Website belum tersedia. Bentuk pesanan frontend: `id`, `customer`, `phone`, `source`, `items[{name,qty,price}]`, `total`, `status`, `createdAt`, `note`.
+`src/services/orderService.js` menghubungkan dashboard ke endpoint backend untuk pesanan GrabFood dan Website. Checkout Website mengirim identitas pelanggan, ID menu, jumlah, dan catatan ke endpoint publik `POST /api/orders`; harga dan total dihitung backend berdasarkan katalog Website, bukan nilai dari browser. Backend menyimpan status pembayaran sebagai `pending`. Pembayaran online belum tersedia, jadi pesanan terlihat di dashboard tetapi tidak dapat diproses sampai lunas.
+
+Jika backend memakai PostgreSQL, jalankan `npm run db:migrate` pada repository backend sebelum checkout. Tanpa `DATABASE_URL`, backend menggunakan memori lokal sehingga pesanan hilang saat backend restart.
 
 `src/services/channelAdapters.js` adalah titik sambung channel marketplace. Untuk alur live yang aman, gunakan:
 
