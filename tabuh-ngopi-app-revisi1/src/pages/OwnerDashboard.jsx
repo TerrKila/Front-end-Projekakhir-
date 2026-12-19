@@ -385,7 +385,7 @@ export default function OwnerDashboard({ onBack }) {
                 <p>
                   {tab === 'Riwayat pesanan'
                     ? 'Semua pesanan yang telah selesai atau dibatalkan.'
-                    : 'Pantau pesanan Website yang sudah lunas dan pesanan GrabFood.'}
+                    : 'Pantau pesanan Website, GrabFood, dan Shopee.'}
                 </p>
               </div>
 
@@ -439,6 +439,7 @@ export default function OwnerDashboard({ onBack }) {
                     <option>Semua</option>
                     <option>Website</option>
                     <option>GrabFood</option>
+                    <option>Shopee</option>
                   </select>
                 </div>
               </div>
@@ -474,98 +475,104 @@ export default function OwnerDashboard({ onBack }) {
 
               <button
                 className="icon-btn"
+                type="button"
+                aria-label="Tutup detail pesanan"
                 onClick={() => setSelected(null)}
               >
                 ×
               </button>
             </div>
 
-            <div className="detail-status">
-              <span
-                className={
-                  'status status-' +
-                  selected.status.toLowerCase().replaceAll(' ', '-')
-                }
-              >
-                {selected.status}
-              </span>
+            <div className="detail-content">
+              <div className="detail-status">
+                <span
+                  className={
+                    'status status-' +
+                    selected.status.toLowerCase().replaceAll(' ', '-')
+                  }
+                >
+                  {selected.status}
+                </span>
 
-              <span>
-                {new Date(selected.createdAt).toLocaleString('id-ID')}
-              </span>
-            </div>
-
-            <div className="detail-section">
-              <small>STATUS PEMBAYARAN</small>
-              <h3>{isPaid(selected) ? 'Lunas' : 'Menunggu pembayaran'}</h3>
-            </div>
-
-            <div className="detail-section">
-              <small>PELANGGAN</small>
-              <h3>{selected.customer}</h3>
-              <p>{selected.phone}</p>
-            </div>
-
-            <div className="detail-section">
-              <small>SUMBER PESANAN</small>
-              <h3>{selected.source}</h3>
-            </div>
-
-            <div className="detail-section">
-              <small>RINCIAN ITEM</small>
-
-              {selected.items.map((item, index) => (
-                <div className="detail-item" key={index}>
-                  <span>
-                    {item.name} <b>× {item.qty}</b>
-                  </span>
-
-                  <strong>
-                    {formatRupiah(item.qty * item.price)}
-                  </strong>
-                </div>
-              ))}
-            </div>
-
-            {selected.note && (
-              <div className="detail-section">
-                <small>CATATAN</small>
-                <p>{selected.note}</p>
+                <span>
+                  {new Date(selected.createdAt).toLocaleString('id-ID')}
+                </span>
               </div>
-            )}
 
-            <div className="detail-total">
-              <span>Total pesanan</span>
-              <b>{formatRupiah(selected.total)}</b>
-            </div>
+              <div className="detail-section">
+                <small>RINCIAN ITEM</small>
 
-            <div className="detail-section">
-              <small>UBAH STATUS</small>
+                {selected.items.map((item, index) => (
+                  <div className="detail-item" key={index}>
+                    <span>
+                      {item.name} <b>× {item.qty}</b>
+                    </span>
 
-              <select
-                value={selected.status}
-                onChange={event =>
-                  changeStatus(selected.id, event.target.value)
-                }
-                disabled={
-                  !isPaid(selected) ||
-                  ['Selesai', 'Dibatalkan'].includes(selected.status)
-                }
-              >
-                {statuses.map(status => (
-                  <option key={status}>{status}</option>
+                    <strong>
+                      {formatRupiah(item.qty * item.price)}
+                    </strong>
+                  </div>
                 ))}
-              </select>
+              </div>
+
+              <div className="detail-section">
+                <small>PELANGGAN</small>
+                <h3>{selected.customer}</h3>
+                <p>{selected.phone}</p>
+              </div>
+
+              <div className="detail-section">
+                <small>SUMBER PESANAN</small>
+                <h3>{selected.source}</h3>
+              </div>
+
+              <div className="detail-section">
+                <small>STATUS PEMBAYARAN</small>
+                <h3>{isPaid(selected) ? 'Lunas' : 'Menunggu pembayaran'}</h3>
+              </div>
+
+              {selected.note && (
+                <div className="detail-section">
+                  <small>CATATAN</small>
+                  <p>{selected.note}</p>
+                </div>
+              )}
             </div>
 
-            <a
-              className="whatsapp-link"
-              href={`https://wa.me/${(selected.phone || '').replace(/\D/g, '')}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Hubungi pelanggan <ExternalLink size={15} />
-            </a>
+            <div className="detail-actions">
+              <div className="detail-total">
+                <span>Total pesanan</span>
+                <b>{formatRupiah(selected.total)}</b>
+              </div>
+
+              <div className="detail-section">
+                <small>UBAH STATUS</small>
+
+                <select
+                  value={selected.status}
+                  onChange={event =>
+                    changeStatus(selected.id, event.target.value)
+                  }
+                  disabled={
+                    !isPaid(selected) ||
+                    ['Selesai', 'Dibatalkan'].includes(selected.status)
+                  }
+                >
+                  {statuses.map(status => (
+                    <option key={status}>{status}</option>
+                  ))}
+                </select>
+              </div>
+
+              <a
+                className="whatsapp-link"
+                href={`https://wa.me/${(selected.phone || '').replace(/\D/g, '')}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Hubungi pelanggan <ExternalLink size={15} />
+              </a>
+            </div>
           </aside>
         </div>
       )}
