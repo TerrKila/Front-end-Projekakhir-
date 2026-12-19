@@ -2,7 +2,6 @@
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api';
 
-const STORAGE_KEY = 'tabuh_ngopi_orders';
 const TOKEN_KEY = 'tabuh_ngopi_owner_token';
 
 const STATUS_TO_API = {
@@ -12,35 +11,6 @@ const STATUS_TO_API = {
   Selesai: 'DELIVERED',
   Dibatalkan: 'CANCELLED',
 };
-
-function getLocalOrders() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-  } catch {
-    return [];
-  }
-}
-
-function setLocalOrders(orders) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
-}
-
-function isPaid(order) {
-  if (
-    order.source === 'Website' ||
-    order.platform === 'Website'
-  ) {
-    return (
-      order.paymentStatus === 'paid' ||
-      order.payment_status === 'paid'
-    );
-  }
-
-  // Pesanan GrabFood berasal dari sistem mitra.
-  return order.platform === 'GrabFood' ||
-    order.source === 'grabfood' ||
-    order.source === 'GrabFood';
-}
 
 function normalizeBackendOrder(order) {
   const customer = order.customer || {};
@@ -63,7 +33,10 @@ function normalizeBackendOrder(order) {
     backendId,
     source: platform,
     platform,
-    paymentStatus: order.paymentStatus || order.payment_status || 'paid',
+    paymentStatus:
+      order.paymentStatus ||
+      order.payment_status ||
+      (platform === 'Website' ? 'pending' : 'paid'),
     customer:
       typeof customer === 'string'
         ? customer
@@ -119,40 +92,14 @@ async function fetchBackendOrders(endpoint) {
 }
 
 export async function getOrders() {
-  const [backendOrders, localOrders] = await Promise.all([
-    fetchBackendOrders('/orders'),
-    Promise.resolve(
-      getLocalOrders().filter(
-        order =>
-          !['Selesai', 'Dibatalkan'].includes(order.status)
-      )
-    ),
-  ]);
-
-  return [...localOrders, ...backendOrders];
+  return fetchBackendOrders('/orders');
 }
 
 export async function getOrderHistory() {
-  const [backendOrders, localOrders] = await Promise.all([
-    fetchBackendOrders('/orders/history'),
-    Promise.resolve(
-      getLocalOrders().filter(
-        order =>
-          ['Selesai', 'Dibatalkan'].includes(order.status)
-      )
-    ),
-  ]);
-
-  return [...localOrders, ...backendOrders];
+  return fetchBackendOrders('/orders/history');
 }
 
 export async function getOrderDetail(id) {
-  const localOrder = getLocalOrders().find(
-    order => String(order.id) === String(id)
-  );
-
-  if (localOrder) return localOrder;
-
   const result = await request(
     `/orders/${encodeURIComponent(id)}`
   );
@@ -161,30 +108,6 @@ export async function getOrderDetail(id) {
 }
 
 export async function updateOrderStatus(id, status) {
-  const localOrders = getLocalOrders();
-
-  const index = localOrders.findIndex(
-    order => String(order.id) === String(id)
-  );
-
-  if (index !== -1) {
-    if (!isPaid(localOrders[index])) {
-      throw new Error('Pesanan belum lunas dan tidak dapat diproses.');
-    }
-
-    localOrders[index] = {
-      ...localOrders[index],
-      status,
-    };
-
-    setLocalOrders(localOrders);
-
-    return {
-      success: true,
-      data: localOrders[index],
-    };
-  }
-
   const backendOrder = await getOrderDetail(id);
   const backendId = backendOrder.backendId;
 
