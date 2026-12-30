@@ -19,6 +19,7 @@ import { formatRupiah } from '../data/menu';
 import {
   getOrders,
   getOrderHistory,
+  confirmOrderPayment,
   updateOrderStatus,
 } from '../services/orderService';
 
@@ -67,6 +68,7 @@ export default function OwnerDashboard({ onBack }) {
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [confirmingPayment, setConfirmingPayment] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [showNotifications, setShowNotifications] = useState(false);
 
@@ -145,6 +147,22 @@ export default function OwnerDashboard({ onBack }) {
       await refresh();
     } catch (error) {
       alert(error.message);
+    }
+  }
+
+  async function markPaymentReceived() {
+    if (confirmingPayment || !selected || selected.source !== 'Website' || isPaid(selected)) return;
+    if (!window.confirm('Pastikan pembayaran pesanan ini sudah diterima. Lanjutkan?')) return;
+
+    setConfirmingPayment(true);
+    try {
+      const updatedOrder = await confirmOrderPayment(selected.id);
+      setSelected(updatedOrder);
+      await refresh();
+    } catch (error) {
+      alert(error.message);
+    } finally {
+      setConfirmingPayment(false);
     }
   }
 
@@ -544,6 +562,21 @@ export default function OwnerDashboard({ onBack }) {
                 <span>Total pesanan</span>
                 <b>{formatRupiah(selected.total)}</b>
               </div>
+
+              {selected.source === 'Website' && !isPaid(selected) && (
+                <div className="detail-section">
+                  <small>PEMBAYARAN MANUAL</small>
+                  <p>Konfirmasi hanya setelah pembayaran benar-benar diterima.</p>
+                  <button
+                    className="btn btn-dark full"
+                    type="button"
+                    onClick={markPaymentReceived}
+                    disabled={confirmingPayment}
+                  >
+                    {confirmingPayment ? 'Menyimpan konfirmasi...' : 'Konfirmasi pembayaran diterima'}
+                  </button>
+                </div>
+              )}
 
               <div className="detail-section">
                 <small>UBAH STATUS</small>

@@ -107,6 +107,19 @@ export async function getOrderDetail(id) {
   return normalizeBackendOrder(result.data);
 }
 
+export async function confirmOrderPayment(id) {
+  const result = await request(
+    `/orders/${encodeURIComponent(id)}/payment`,
+    { method: 'PATCH' }
+  );
+
+  if (!result.success || !result.data) {
+    throw new Error('Backend tidak mengembalikan status pembayaran terbaru.');
+  }
+
+  return normalizeBackendOrder(result.data);
+}
+
 export async function updateOrderStatus(id, status) {
   const backendOrder = await getOrderDetail(id);
   const backendId = backendOrder.backendId;

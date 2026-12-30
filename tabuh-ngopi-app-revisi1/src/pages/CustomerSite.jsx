@@ -505,8 +505,8 @@ export default function CustomerSite({ onOwner }) {
             </div>
             <h2>Menunggu pembayaran</h2>
             <p className="muted">
-              Pesanan kamu sudah dicatat di server, tetapi belum lunas.
-              Owner belum dapat memproses pesanan ini.
+              Pesanan sudah tercatat. Hubungi Tabuh Ngopi untuk instruksi pembayaran
+              atau bayar langsung di tempat. Pesanan diproses setelah pembayaran diterima.
             </p>
 
             <div className="checkout-total">
@@ -521,10 +521,18 @@ export default function CustomerSite({ onOwner }) {
             <div className="payment-notice">
               <Clock3 size={18} />
               <span>
-                Pembayaran online belum tersedia. Pesanan ini belum
-                dibayar dan belum dapat diproses.
+                Pembayaran online belum tersedia. Status akan diperbarui owner setelah pembayaran diterima.
               </span>
             </div>
+
+            <a
+              className="btn btn-dark full"
+              href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo, saya ingin membayar pesanan ${orderId} sebesar ${formatRupiah(orderTotal)}.`)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Tanya pembayaran lewat WhatsApp
+            </a>
 
             <button
               className="btn btn-dark full"
